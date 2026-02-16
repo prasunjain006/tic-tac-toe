@@ -3,210 +3,228 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prasun Jain's Tic-Tac-Toe Arena</title>
+    <title>PRASUN JAIN | CYBER-TOE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
-        /* CSS Section - Styling the Game */
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff00ff;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
         body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 243, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.05) 0%, transparent 40%);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             height: 100vh;
             margin: 0;
+            overflow: hidden;
         }
 
-        .container {
-            text-align: center;
-            background: #1e293b;
-            padding: 30px;
+        .main-frame {
+            position: relative;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
             border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-            border: 2px solid #334155;
-            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            text-align: center;
+            max-width: 450px;
             width: 90%;
+            animation: fadeIn 1.5s ease-out;
         }
 
-        h1 {
-            color: #38bdf8;
-            margin-bottom: 5px;
-            font-size: 1.8rem;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin: 0;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
         }
 
-        .subtitle {
-            color: #94a3b8;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
+        .dev-tag {
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            color: var(--neon-cyan);
+            opacity: 0.7;
+            margin-bottom: 30px;
             display: block;
         }
 
-        #gameStatus {
-            font-size: 1.3rem;
+        #status {
+            font-family: 'Orbitron', sans-serif;
             margin-bottom: 25px;
-            color: #fbbf24;
-            font-weight: 600;
-            padding: 10px;
-            background: rgba(251, 191, 36, 0.1);
-            border-radius: 8px;
+            height: 30px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-cyan);
         }
 
-        .gameboard {
+        .grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin: 0 auto 30px;
+            gap: 15px;
+            margin-bottom: 30px;
         }
 
         .cell {
             aspect-ratio: 1/1;
-            background: #334155;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 3rem;
-            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
         }
 
         .cell:hover {
-            background: #475569;
-            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--neon-cyan);
+            box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.2);
         }
 
-        .cell.x { color: #f43f5e; text-shadow: 0 0 10px rgba(244, 63, 94, 0.5); }
-        .cell.o { color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+        .cell.x { color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); }
+        .cell.o { color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); }
 
-        #restartButton {
-            background-color: #38bdf8;
-            color: #0f172a;
-            border: none;
-            padding: 14px 35px;
-            font-size: 1rem;
-            font-weight: 800;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .btn-restart {
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 12px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
             text-transform: uppercase;
-            width: 100%;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            position: relative;
         }
 
-        #restartButton:hover {
-            background-color: #0ea5e9;
-            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+        .btn-restart:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-cyan);
         }
 
-        footer {
-            margin-top: 20px;
-            font-size: 0.8rem;
-            color: #64748b;
+        /* Scanline effect */
+        .main-frame::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 243, 255, 0.2);
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Prasun Jain's</h1>
-        <span class="subtitle">Tic-Tac-Toe Arena</span>
-        
-        <div id="gameStatus">Player X's Turn</div>
+    <div class="main-frame">
+        <header>
+            <h1>PRASUN JAIN</h1>
+            <span class="dev-tag">SYSTEM ARCHITECT</span>
+        </header>
 
-        <div id="gameboard" class="gameboard">
-            <div class="cell" data-cell-index="0"></div>
-            <div class="cell" data-cell-index="1"></div>
-            <div class="cell" data-cell-index="2"></div>
-            <div class="cell" data-cell-index="3"></div>
-            <div class="cell" data-cell-index="4"></div>
-            <div class="cell" data-cell-index="5"></div>
-            <div class="cell" data-cell-index="6"></div>
-            <div class="cell" data-cell-index="7"></div>
-            <div class="cell" data-cell-index="8"></div>
+        <div id="status">INITIALIZING SYSTEM...</div>
+
+        <div class="grid" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
         </div>
 
-        <button id="restartButton">Restart Game</button>
-        
-        <footer>Developed by Prasun Jain</footer>
+        <button class="btn-restart" onclick="resetGame()">Reboot System</button>
     </div>
 
     <script>
-        /* JavaScript Section - Game Logic */
-        const cells = document.querySelectorAll('.cell');
-        const statusDisplay = document.querySelector('#gameStatus');
-        const restartBtn = document.querySelector('#restartButton');
-
+        const boardElement = document.getElementById('board');
+        const statusElement = document.getElementById('status');
+        let cells = ["", "", "", "", "", "", "", "", ""];
         let currentPlayer = "X";
-        let gameActive = true;
-        let gameState = ["", "", "", "", "", "", "", "", ""];
+        let active = true;
 
-        const winningConditions = [
-            [0, 1, 2], [3, 4, 5], [6, 7, 8],
-            [0, 3, 6], [1, 4, 7], [2, 5, 8],
-            [0, 4, 8], [2, 4, 6]
+        const winPatterns = [
+            [0,1,2], [3,4,5], [6,7,8],
+            [0,3,6], [1,4,7], [2,5,8],
+            [0,4,8], [2,4,6]
         ];
 
-        function handleCellClick(e) {
-            const clickedCell = e.target;
-            const clickedCellIndex = parseInt(clickedCell.getAttribute('data-cell-index'));
+        // System Loading Effect
+        setTimeout(() => {
+            statusElement.innerText = "PLAYER X TURN";
+        }, 1500);
 
-            if (gameState[clickedCellIndex] !== "" || !gameActive) return;
+        function handleMove(e) {
+            const index = e.target.dataset.index;
+            if (cells[index] !== "" || !active) return;
 
-            updateCell(clickedCell, clickedCellIndex);
-            checkResult();
+            cells[index] = currentPlayer;
+            e.target.innerText = currentPlayer;
+            e.target.classList.add(currentPlayer.toLowerCase());
+
+            if (checkWin()) {
+                statusElement.innerText = `SYSTEM BREACH: ${currentPlayer} WINS`;
+                statusElement.style.color = currentPlayer === 'X' ? '#00f3ff' : '#ff00ff';
+                active = false;
+            } else if (!cells.includes("")) {
+                statusDisplay("DRAW DETECTED");
+                active = false;
+            } else {
+                currentPlayer = currentPlayer === "X" ? "O" : "X";
+                statusElement.innerText = `PLAYER ${currentPlayer} TURN`;
+            }
         }
 
-        function updateCell(cell, index) {
-            gameState[index] = currentPlayer;
-            cell.innerText = currentPlayer;
-            cell.classList.add(currentPlayer.toLowerCase());
+        function checkWin() {
+            return winPatterns.some(pattern => {
+                return pattern.every(index => cells[index] === currentPlayer);
+            });
         }
 
-        function checkResult() {
-            let roundWon = false;
-
-            for (let i = 0; i < winningConditions.length; i++) {
-                const [a, b, c] = winningConditions[i];
-                if (gameState[a] && gameState[a] === gameState[b] && gameState[a] === gameState[c]) {
-                    roundWon = true;
-                    break;
-                }
-            }
-
-            if (roundWon) {
-                statusDisplay.innerText = `Prasun, ${currentPlayer} has Won! 🏆`;
-                gameActive = false;
-                return;
-            }
-
-            if (!gameState.includes("")) {
-                statusDisplay.innerText = "It's a Draw! 🤝";
-                gameActive = false;
-                return;
-            }
-
-            currentPlayer = currentPlayer === "X" ? "O" : "X";
-            statusDisplay.innerText = `Player ${currentPlayer}'s Turn`;
-        }
-
-        function restartGame() {
+        function resetGame() {
+            cells = ["", "", "", "", "", "", "", "", ""];
             currentPlayer = "X";
-            gameActive = true;
-            gameState = ["", "", "", "", "", "", "", "", ""];
-            statusDisplay.innerText = "Player X's Turn";
-            cells.forEach(cell => {
+            active = true;
+            statusElement.innerText = "SYSTEM REBOOTED... X TURN";
+            statusElement.style.color = "#fff";
+            document.querySelectorAll('.cell').forEach(cell => {
                 cell.innerText = "";
                 cell.classList.remove('x', 'o');
             });
         }
 
-        cells.forEach(cell => cell.addEventListener('click', handleCellClick));
-        restartBtn.addEventListener('click', restartGame);
+        boardElement.addEventListener('click', handleMove);
     </script>
 </body>
 </html>
